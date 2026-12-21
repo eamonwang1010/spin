@@ -11,8 +11,8 @@
 - Price: free to start; one-time "Unlock All" purchase
 
 ## Pages
-- [Home](https://eamonwang1010.github.io/spin/): overview
-- [FAQ](https://eamonwang1010.github.io/spin/faq.html): common questions
-- [Support](https://eamonwang1010.github.io/spin/support.html)
-- [Privacy](https://eamonwang1010.github.io/spin/privacy.html)
+- [Home](https://spiiin.app/): overview
+- [FAQ](https://spiiin.app/faq.html): common questions
+- [Support](https://spiiin.app/support.html)
+- [Privacy](https://spiiin.app/privacy.html)
 - [App Store](https://apps.apple.com/app/id6842697273)
