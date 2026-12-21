@@ -1,0 +1,18 @@
+# Spiiin
+> Spiiin is an iPhone app (iOS, rated 4+) that turns the screen into a light for a glass on a table, with Roulette, Dice and multi-phone sync. No ads, no sign-in, no data collected.
+
+## Key facts
+- Platform: iPhone (iOS). Developer: independent. Contact: spiiinapp@gmail.com
+- Light patterns: Neon, Pixel, Paint, Flower (50+ patterns, built on white, red, orange, yellow, green, blue, indigo, violet)
+- Games: Roulette (custom-text wheel), Dice
+- Link: up to 8 iPhones in one group via a 4-digit code, nearby, no account
+- Safety: default Gentle mode keeps spinning lights at 3 flashes per second or fewer; Pro mode shows a warning first
+- Privacy: no account, no ads, no analytics, no tracking; collects no data
+- Price: free to start; one-time "Unlock All" purchase
+
+## Pages
+- [Home](https://eamonwang1010.github.io/spin/): overview
+- [FAQ](https://eamonwang1010.github.io/spin/faq.html): common questions
+- [Support](https://eamonwang1010.github.io/spin/support.html)
+- [Privacy](https://eamonwang1010.github.io/spin/privacy.html)
+- [App Store](https://apps.apple.com/app/id6842697273)
