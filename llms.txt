@@ -15,4 +15,5 @@
 - [FAQ](https://spiiin.app/faq.html): common questions
 - [Support](https://spiiin.app/support.html)
 - [Privacy](https://spiiin.app/privacy.html)
+- [Terms](https://spiiin.app/terms.html)
 - [App Store](https://apps.apple.com/app/id6842697273)
