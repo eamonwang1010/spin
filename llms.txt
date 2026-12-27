@@ -5,10 +5,10 @@
 - Platform: iPhone (iOS). Developer: independent. Contact: spiiinapp@gmail.com
 - Light patterns: Neon, Pixel, Paint, Flower (50+ patterns, built on white, red, orange, yellow, green, blue, indigo, violet)
 - Games: Roulette (custom-text wheel)
-- Link: up to 8 iPhones in one group via a 4-digit code, nearby, no account
+- Link: up to 8 nearby iPhones in one group, no account
 - Safety: default Gentle mode keeps spinning lights at 3 flashes per second or fewer; Pro mode shows a warning first
 - Privacy: no account, no ads, no analytics, no tracking; collects no data
-- Price: free to start; one-time "Unlock All" purchase
+- Price: free to start; optional "Unlock All" as a 2-week Party Pass, an Annual subscription or a one-time Forever purchase
 
 ## Pages
 - [Home](https://spiiin.app/): overview
