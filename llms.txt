@@ -9,7 +9,7 @@
 - Link: up to 8 nearby iPhones in one group, no account
 - Safety: default Gentle mode is designed to keep spinning lights at 3 flashes per second or fewer, but a few patterns can go over; Pro mode shows a warning first
 - Privacy: no account, no ads, no analytics, no tracking; collects no data
-- Price: free to start; optional "Unlock All" as a 2-week Party Pass ($4.99), an Annual subscription ($34.99 a year, 7 days free for new subscribers) or a one-time Forever purchase. US prices
+- Cost: free to start; "Unlock All" is optional
 
 ## Pages
 - [Home](https://spiiin.app/): overview

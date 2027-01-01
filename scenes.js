@@ -3,7 +3,7 @@
 {
 const calm=matchMedia('(prefers-reduced-motion:reduce)'), phone=innerWidth<=700, t=phone?'p':'l';let slow=phone?2:1, calmed=false;
 const rnd=(n,k=1)=>{const s=Math.sin(n*127.1+k*311.7)*43758.5453;return s-Math.floor(s)}, live=new Set();
-const SET={top:{water:'m01',h:.545,amp:.0055},how:{water:'m04',h:.5,amp:.005,stars:.30},games:{water:'m03',h:.45,cloud:1,sparks:'255,206,214'},'games-2':{sparks:'255,150,70'},'games-3':{leaves:1},lights:{flies:1},characters:{water:'mcast',h:.48,amp:.0045},stories:{water:'m06',h:.49,amp:.0055},price:{cars:1},home:{snow:1}};
+const SET={top:{water:'m01',h:.545,amp:.0055},how:{water:'m04',h:.5,amp:.005,stars:.30},games:{water:'m03',h:.45,cloud:1,sparks:'255,206,214'},'games-2':{sparks:'255,150,70'},'games-3':{leaves:1},lights:{flies:1},characters:{water:'mcast',h:.48,amp:.0045},stories:{water:'m06',h:.49,amp:.0055},private:{cars:1},home:{snow:1}};
 const VS='attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x,-p.y)*.5+.5;gl_Position=vec4(p,0,1);}';
 const FS=`precision highp float;varying vec2 u;uniform sampler2D I,M;uniform float t,h,a,r,c;
 float H(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*37.);}
