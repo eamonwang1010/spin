@@ -77,18 +77,28 @@ if(location.hash.length>1&&performance.getEntriesByType('navigation')[0]?.type==
 }
 
 // Windows: the menu on a phone, and a closer look at each game, light and story.
-const shut=d=>{d.close()}; $$('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-shut]'))shut(d)});d.addEventListener('close',()=>{root.classList.remove('held');$('.media',d)?.replaceChildren()})});
+const shut=d=>{d.close()}; $$('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-shut]'))shut(d)});d.addEventListener('close',()=>{root.classList.remove('held');$('.media',d)?.replaceChildren();$('.pv',d)?.replaceChildren()})});
 const open=d=>{if(!d.open)d.showModal();root.classList.add('held')};
 $('.menu').addEventListener('click',()=>open($('#menu')));
-const D=JSON.parse($('#data').textContent), show=$('#show'), media=$('.media',show); let group=[], idx=0;
+const D=JSON.parse($('#data').textContent), show=$('#show'), media=$('.media',show); let group=[], idx=0, from=null;
 const film=d=>{const v=document.createElement('video');v.muted=v.defaultMuted=true;Object.assign(v,{loop:true,playsInline:true,controls:calm.matches,autoplay:!calm.matches,preload:'auto'});if(d.i)v.poster=d.i;v.src=d.v;v.setAttribute('aria-label',d.a||d.n);if(!calm.matches)v.play().catch(()=>v.controls=true);return v}; // real play from the app, loaded only when a window opens
 function fill(){
   const k=group[idx], d=D[k]; $('h2',show).textContent=d.n; $('.say',show).textContent=d.t; const p=$('.who',show); p.textContent=d.p||''; p.hidden=!d.p; $$('.step',show).forEach(b=>b.hidden=group.length<2); show.dataset.kind=k;
+  const how=$('.how2',show); how.replaceChildren(...(d.s||[]).map(t=>{const l=document.createElement('li');l.textContent=t;return l})); how.hidden=!d.s;
+  // A story shows the light or game it belongs to, and the way back.
+  const to=$('.goto',show), q=D[d.g]; to.hidden=!q; $('.pv',to).replaceChildren();
+  if(q){$('small',to).textContent=q.p?'Play it in':'Find it in'; $('b',to).textContent=q.n; const x=q.v&&!calm.matches&&!navigator.connection?.saveData?film(q):Object.assign(new Image(),{src:q.i,alt:''}); x.removeAttribute('aria-label'); x.setAttribute('aria-hidden','true'); $('.pv',to).dataset.k=d.g; $('.pv',to).append(x)}
+  const bk=$('.tostory',show); bk.hidden=!from||!!q; if(from)bk.textContent='Back to '+D[from.g[from.i]].n;
   media.replaceChildren(); media.className='media '+(d.c||''); if(k==='roulette')return wheel(d);
+  if(d.f){ // Candle has two looks: the flame from the app, and the fireworks
+    const two=(x,t)=>{const f=document.createElement('figure'),c=document.createElement('figcaption');c.textContent=t;f.append(x,c);return f}, i=Object.assign(new Image(),{src:d.i,alt:d.a});
+    const fl=navigator.connection?.saveData?Object.assign(new Image(),{src:d.f,alt:'A candle flame'}):film({...d,i:d.f,a:'A candle flame, moving'}); media.classList.add('duo'); media.append(two(fl,'Flame'),two(i,'Fireworks')); return}
   if(d.v&&!navigator.connection?.saveData)media.append(film(d));
   else{const i=new Image();i.src=d.i;i.alt=d.a||'';media.append(i)}
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const s=b.closest('section');group=$$('[data-open]',s).map(x=>x.dataset.open);idx=group.indexOf(b.dataset.open);fill();open(show)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const s=b.closest('section');group=$$('[data-open]',s).map(x=>x.dataset.open);idx=group.indexOf(b.dataset.open);from=null;fill();open(show)});
+$('.goto',show).onclick=()=>{const g=D[group[idx]].g, b=$$('.card [data-open],.row7 [data-open]').find(x=>x.dataset.open===g); from={g:group,i:idx}; group=b?$$('[data-open]',b.closest('section')).map(x=>x.dataset.open):[g]; idx=group.indexOf(g); fill(); $('.tostory',show).focus({preventScroll:true})};
+$('.tostory',show).onclick=()=>{({g:group,i:idx}=from); from=null; fill(); $('.goto',show).focus({preventScroll:true})};
 const go=n=>{idx=(idx+n+group.length)%group.length;fill()}; $('.prev',show).onclick=()=>go(-1); $('.nextb',show).onclick=()=>go(1);
 show.addEventListener('keydown',e=>{if(group.length>1&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}});
 // The wheel from the app. It turns at about one turn a second at most and blurs while it is fast, so nothing flickers.
