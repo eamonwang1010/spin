@@ -26,7 +26,7 @@ function draw(){
     const h=s.offsetHeight, k=s.dataset.line, top=s.getBoundingClientRect().top-m0-up, off=up;
     let S;
     if(k==='C'){const b=$('.bg',s), i=$('img',b), W2=b.offsetWidth, H2=b.offsetHeight, a=phone?PHW:DKW, z=Math.max(W2/a[2],H2/a[3]), wx=W2/2+(a[0]-.5)*a[2]*z, wy=b.offsetTop+H2/2+(a[1]-.5)*a[3]*z+off; S=[[x0,0,x0,wy*.72,x0+(wx-x0)*.42,wy,wx,wy]]}
-    else{const x1=k==='L'?m:w-m, end=h, cross=Math.abs(x1-x0)<w*.2?0:phone?190:360, b=(phone?5:14)*(x1<w/2?1:-1), mid=(cross+end)/2;
+    else{const x1=k==='L'?m:w-m, end=h, cross=Math.abs(x1-x0)<w*.2?0:phone?190:s.id==='stories'?110:360, b=(phone?5:14)*(x1<w/2?1:-1), mid=(cross+end)/2;
       S=cross?[[x0,0,x0,cross*.62,x1,cross*.3,x1,cross]]:[]; S.push([x1,cross,x1,cross+(mid-cross)*.6,x1+b,cross+(mid-cross)*.6,x1+b,mid],[x1+b,mid,x1+b,mid+(end-mid)*.4,x1,mid+(end-mid)*.4,x1,end]); if(!cross)S[0][0]=S[0][2]=x0; x0=x1}
     const l0=L.length?L[L.length-1]:0; S.forEach(c=>{const n=Math.max(12,Math.round((Math.abs(c[6]-c[0])+c[7]-c[1])/9));for(let i=X.length?1:0;i<=n;i++){const x=cub(c[0],c[2],c[4],c[6],i/n),y=top+cub(c[1],c[3],c[5],c[7],i/n),j=X.length-1;L.push(j<0?0:L[j]+Math.hypot(x-X[j],y-Y[j]));X.push(x);Y.push(y)}});
     const len=L[L.length-1]-l0, v=el('svg',{class:'ln',width:w,height:h+off,'aria-hidden':'true',style:'top:'+-off+'px'}), p=el('path',{d:'M'+S[0].slice(0,2)+S.map(c=>'C'+c.slice(2)).join(''),pathLength:1000}); v.append(p); s.append(v);
