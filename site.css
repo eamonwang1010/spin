@@ -48,7 +48,7 @@ figcaption b{display:block;font-weight:500;font-size:25px;line-height:1.2}figcap
 
 .lights{--h:940px}.lights .hd{min-height:max(510px,45vw - 330px)}.lights .lead{max-width:420px}.row7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:22px}.row7 .pic{height:170px}.row7 figcaption{margin-top:12px}.row7 figcaption b{font-size:23px}.row7 figcaption p{font-size:18px}
 .cast{--h:1080px;--x:100%;min-height:max(940px,46vw)}.cast .bg{top:-120px}
-.stories{--h:1000px}.stories .hd{min-height:max(560px,46vw - 330px)}
+.stories{--h:1000px}@media(min-width:701px){.stories{scroll-margin-top:130px}}.stories .hd{min-height:max(560px,46vw - 330px)}
 .reel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}.reel li{background:var(--panel);border-radius:16px;overflow:hidden;padding-bottom:16px;box-shadow:0 20px 50px #0006}.reel img{width:100%;aspect-ratio:4/5;object-fit:cover}.reel b{display:block;font-weight:500;font-size:22px;line-height:1.2;padding:14px 16px 2px}.reel span{display:block;font-size:18px;line-height:1.35;padding:0 16px}
 
 .plain{position:relative;z-index:3;padding:56px var(--g) 110px}.plain h2{margin-bottom:8px}
@@ -63,7 +63,7 @@ footer{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:18px 34px;ali
 /* Tablet and small windows: the scene first, then the cards under it. */
 @media(max-width:1279px){:root{--g:40px}h1{font-size:84px}h2{font-size:50px}.nav{padding-inline:40px;gap:16px}
 .sc{--h:820px;--x:50%;padding:150px var(--g) 90px}.sc .bg{top:-60px;height:max(820px,56.25vw)}.sc.cast{--x:100%}.sc.cast .bg{height:max(720px,56.25vw)}.right .hd,.right .cards,.left .hd,.left .cards{width:auto}.sc .hd{min-height:540px}.g7,.home{min-height:0}
-.wide{grid-template-columns:1fr 1fr}.how{min-height:0}.lights .row7{grid-template-columns:repeat(4,1fr)}.cast{min-height:760px}.private .hd{min-height:0;max-width:440px}.sc.home{padding-top:92px}.sc.home .bg{top:20px}.home .btn{margin-top:18px}.home{min-height:900px}.k-dice .pic img{object-position:50% 0}.home .hd{min-height:0}.copy p{font-size:22px;max-width:320px}.qr{right:40px}}
+.stories h2{max-width:6em}.wide{grid-template-columns:1fr 1fr}.how{min-height:0}.lights .row7{grid-template-columns:repeat(4,1fr)}.cast{min-height:760px}.private .hd{min-height:0;max-width:440px}.sc.home{padding-top:92px}.sc.home .bg{top:20px}.home .btn{margin-top:18px}.home{min-height:900px}.k-dice .pic img{object-position:50% 0}.home .hd{min-height:0}.copy p{font-size:22px;max-width:320px}.qr{right:40px}}
 
 @media(max-width:1279px) and (orientation:portrait){.copy{top:110px;transform:none}.hero .bg{top:210px;-webkit-mask:linear-gradient(#0000,#000 220px);mask:linear-gradient(#0000,#000 220px)}}
 
@@ -77,7 +77,7 @@ footer{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:18px 34px;ali
 figcaption b{font-size:21px}figcaption p{font-size:17px}figcaption small{font-size:16px}
 .row3,.lights .row7{grid-template-columns:1fr;gap:14px;margin-top:0}.how .cut,.lights .cut{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center}.how .pic,.row7 .pic{height:104px}.how figcaption,.row7 figcaption{all:unset;display:block}.row7 figcaption b{font-size:21px}.row7 figcaption p{font-size:17px}
 .cast{min-height:150vw}.sc.cast{--x:50%}.sc.cast .bg{height:178vw}.cast .hd{min-height:0}
-.reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--g));padding:0 var(--g) 60px;margin-bottom:-50px;scroll-padding-left:var(--g);scrollbar-width:none}.reel li{flex:0 0 232px;scroll-snap-align:start}.reel b{font-size:20px}.reel span{font-size:17px}
+.sc.stories .hd{min-height:calc(131vw - 46px)}.sc.stories .bg{-webkit-mask:linear-gradient(#0000,#000 110px,#000 90%,#0000);mask:linear-gradient(#0000,#000 110px,#000 90%,#0000)}.reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--g));padding:0 var(--g) 60px;margin-bottom:-50px;scroll-padding-left:var(--g);scrollbar-width:none}.reel li{flex:0 0 232px;scroll-snap-align:start}.reel b{font-size:20px}.reel span{font-size:17px}
 .plain{padding:40px var(--g) 96px}.plain .row3{margin-top:22px;gap:26px}
 .private .hd{max-width:none}
 .sc.home{min-height:162vw;padding-top:76px}.home .btn{display:none}.sc.home .bg{top:8px}.home h2{max-width:280px;margin-inline:auto}

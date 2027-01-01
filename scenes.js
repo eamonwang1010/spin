@@ -3,7 +3,7 @@
 {
 const calm=matchMedia('(prefers-reduced-motion:reduce)'), phone=innerWidth<=700, t=phone?'p':'l';let slow=phone?2:1, calmed=false;
 const rnd=(n,k=1)=>{const s=Math.sin(n*127.1+k*311.7)*43758.5453;return s-Math.floor(s)}, live=new Set();
-const SET={top:{water:'m01',h:.545,amp:.0055},how:{water:'m04',h:.5,amp:.005,stars:.30},games:{water:'m03',h:.45,cloud:1,sparks:'255,206,214'},'games-2':{sparks:'255,150,70'},'games-3':{leaves:1},lights:{flies:1},characters:{water:'mcast',h:.48,amp:.0045},stories:{water:'m06',h:.49,amp:.0055},private:{cars:1},home:{snow:1}};
+const SET={top:{water:'m01',h:.545,amp:.0055},how:{water:'m04',h:.5,amp:.005,stars:.30},games:{water:'m03',h:.45,cloud:1,sparks:'255,206,214'},'games-2':{sparks:'255,150,70'},'games-3':{leaves:1},lights:{flies:1},characters:{water:'mcast',h:.48,amp:.0045},stories:{water:'m06',h:phone?.50:.395,amp:.0055},private:{cars:1},home:{snow:1}};
 const VS='attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x,-p.y)*.5+.5;gl_Position=vec4(p,0,1);}';
 const FS=`precision highp float;varying vec2 u;uniform sampler2D I,M;uniform float t,h,a,r,c;
 float H(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*37.);}
@@ -18,7 +18,7 @@ gl_FragColor=vec4(k,1.)*m;}`;
 const load=s=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=s});
 const layer=(bg,cls)=>{const c=document.createElement('canvas');c.className=cls;c.setAttribute('aria-hidden','true');bg.append(c);return c};
 async function water(bg,img,o){
-  const m=await load(`img/${o.water}-${t}.webp?v=abc0e867`), c=layer(bg,'fx'), W=Math.min(img.naturalWidth,phone?900:1440); c.width=W; c.height=Math.round(W*img.naturalHeight/img.naturalWidth);
+  const m=await load(`img/${o.water}-${t}.webp?v=641a1e75`), c=layer(bg,'fx'), W=Math.min(img.naturalWidth,phone?900:1440); c.width=W; c.height=Math.round(W*img.naturalHeight/img.naturalWidth);
   const g=c.getContext('webgl',{alpha:true,antialias:false,depth:false,powerPreference:'low-power'}); if(!g){c.remove();return}
   const P=g.createProgram(); for(const [k,s] of [[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,FS]]){const x=g.createShader(k);g.shaderSource(x,s);g.compileShader(x);g.attachShader(P,x)} g.linkProgram(P); if(!g.getProgramParameter(P,g.LINK_STATUS)){c.remove();return} g.useProgram(P);
   g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer()); g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW); const l=g.getAttribLocation(P,'p'); g.enableVertexAttribArray(l); g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
