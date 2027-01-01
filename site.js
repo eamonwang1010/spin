@@ -87,7 +87,7 @@ let eye;
 function reel(d){
   const box=document.createElement('div'), dots=document.createElement('div'), wide=matchMedia('(min-width:701px)').matches, lite=navigator.connection?.saveData; eye?.disconnect();
   box.className='pics'; box.tabIndex=0; box.setAttribute('role','group'); box.setAttribute('aria-label',d.n+', '+d.m.length+' pictures'); dots.className='dots'; dots.setAttribute('aria-hidden','true');
-  d.m.forEach((p,n)=>{const f=document.createElement('figure'), i=new Image(); f.className='sl '+(p.k||'')+(p.l&&wide?' wide':''); i.alt=p.a; i.decoding='async'; f.append(i); f.load=()=>{if(!i.src)i.src=p.l&&wide?p.l:p.i}; if(n<2)f.load();
+  d.m.forEach((p,n)=>{const f=document.createElement('figure'), i=new Image(); if(p.w){f.className='sl spin'; f.load=f.play=()=>{}; f.setAttribute('aria-label',p.a); wheel({},f); box.append(f); dots.append(document.createElement('i')); return} /* p.w? the wheel you can spin */ f.className='sl '+(p.k||'')+(p.l&&wide?' wide':''); i.alt=p.a; i.decoding='async'; f.append(i); f.load=()=>{if(!i.src)i.src=p.l&&wide?p.l:p.i}; if(n<2)f.load();
     f.play=()=>{if(p.v&&!lite&&!f.v){f.v=film({...p,n:d.n});f.append(f.v)}else if(!calm.matches)f.v?.play().catch(()=>{})}; box.append(f); dots.append(document.createElement('i'))});
   media.append(box,dots);
   eye=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target,on=e.intersectionRatio>.55; f.classList.toggle('on',on); if(on){f.load();f.nextElementSibling?.load();f.play()}else f.v?.pause(); dots.children[[...box.children].indexOf(f)].classList.toggle('on',on)}),{root:box,threshold:[0,.56]});
@@ -115,9 +115,9 @@ $('.tostory',show).onclick=()=>{({g:group,i:idx}=from); from=null; fill(); $('.g
 const go=n=>{idx=(idx+n+group.length)%group.length;fill()}; $('.prev',show).onclick=()=>turn(-1); $('.nextb',show).onclick=()=>turn(1);
 show.addEventListener('keydown',e=>{if((group.length>1||$('.pics',show))&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();turn(e.key==='ArrowLeft'?-1:1)}});
 // The wheel from the app. It turns at about one turn a second at most and blurs while it is fast, so nothing flickers.
-function wheel(d){
+function wheel(d,host=media){
   const N=['Quick dance','Funny face','Bunny hop','Sing a song','Strike a pose','High five'], box=document.createElement('div'), out=document.createElement('p'), btn=document.createElement('button'), I=(n,c)=>{const i=new Image();i.src='img/'+n+'.webp?v=abc0e867';i.alt='';i.className=c;i.draggable=false;return i};
-  const w=I('wheel-spin','turn'), b=I('wheel-blur','turn blur'); box.className='wheel'; box.append(w,b,I('wheel-hub','hub'),I('wheel-pin','pin')); out.className='got'; out.setAttribute('role','status'); out.textContent='Silly Moves'; btn.className='btn'; btn.type='button'; btn.textContent='Spin'; media.append(box,out,btn);
+  const w=I('wheel-spin','turn'), b=I('wheel-blur','turn blur'); box.className='wheel'; box.append(w,b,I('wheel-hub','hub'),I('wheel-pin','pin')); out.className='got'; out.setAttribute('role','status'); out.textContent='Silly Moves'; btn.className='btn'; btn.type='button'; btn.textContent='Spin'; host.append(box,out,btn);
   let a=0, on=false; const turn=()=>{if(on)return; on=true; btn.disabled=true; out.textContent='\u00a0';
     const k=Math.floor(Math.random()*6), want=(360-k*60+(Math.random()-.5)*40+360)%360, from=a%360, D=((want-from+360)%360)+720, T=calm.matches?0:3*D/390*1000, t0=performance.now(); let pa=from,pt=t0;
     const f=now=>{if(!box.isConnected)return;const u=T?Math.min(1,(now-t0)/T):1, e=(u<.12?u*u/.24:.06+.88/3*(1-Math.pow((1-u)/.88,3)))/(.06+.88/3); a=from+D*e; const v=Math.abs(a-pa)/Math.max(1,now-pt)*1000/360; pa=a;pt=now; w.style.transform=b.style.transform=`rotate(${a}deg)`; b.style.opacity=u<1?Math.min(1,Math.max(0,(v-.12)/.35)):0;
