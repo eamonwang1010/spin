@@ -68,6 +68,8 @@ let wait=0; addEventListener('scroll',()=>{if(!wait)wait=requestAnimationFrame((
 const size=new ResizeObserver(()=>draw()); size.observe(document.body); addEventListener('resize',draw); calm.addEventListener('change',()=>{tick.r=-1;parts.forEach(p=>p.was=-1);tick()});
 addEventListener('load',()=>draw());
 
+// Addresses of parts that are no longer on the page go to the closest part that is.
+{const to={how:'games','games-2':'games','games-3':'games',stories:'lights',reviews:'questions',private:'questions'}[location.hash.slice(1)]; if(to)history.replaceState(null,'','#'+to)}
 // Opened with an address such as /#questions: on an iPhone the title could end up behind the logo.
 // Line the title up again once the page has settled, unless the reader has already moved.
 if(location.hash.length>1&&performance.getEntriesByType('navigation')[0]?.type==='navigate'){
