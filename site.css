@@ -241,3 +241,4 @@ h1{font-size:84px}.copy p{max-width:none}
 @media(max-width:1279px){.sc.home .pt{width:min(440px,80vw)}.sc.home{padding-top:92px}.sc.home .bg{top:70px}.home{min-height:950px}}
 @media(max-width:1279px) and (orientation:portrait){.hero .bg{top:262px}}
 @media(max-width:700px){.sc.cast .bg{top:200px}.sc.cast .hd{height:calc(161.3vw + 120px)}.sc.home{padding-top:76px;min-height:162vw}.sc.home .bg{top:8px}.hero .bg{top:112px}}
+.five .big .pic img{object-position:50% 40%}@media(max-width:700px){.five .big .pic img{object-position:50% 36%}}
