@@ -84,6 +84,7 @@ const D=JSON.parse($('#data').textContent), show=$('#show'), media=$('.media',sh
 const film=d=>{const v=document.createElement('video');v.muted=v.defaultMuted=true;Object.assign(v,{loop:true,playsInline:true,controls:calm.matches,autoplay:!calm.matches,preload:'auto'});if(d.i)v.poster=d.i;v.src=d.v;v.setAttribute('aria-label',d.a||d.n);if(!calm.matches)v.play().catch(()=>v.controls=true);return v}; // real play from the app, loaded only when a window opens
 // A window of pictures to swipe through. Each one loads just before it is needed, and only the clip in view plays.
 let eye;
+let seat;
 function reel(d){
   const box=document.createElement('div'), dots=document.createElement('div'), wide=matchMedia('(min-width:701px)').matches, lite=navigator.connection?.saveData; eye?.disconnect();
   box.className='pics'; box.tabIndex=0; box.setAttribute('role','group'); box.setAttribute('aria-label',d.n+', '+d.m.length+' pictures'); dots.className='dots'; dots.setAttribute('aria-hidden','true');
@@ -92,6 +93,8 @@ function reel(d){
   media.append(box,dots);
   eye=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target,on=e.intersectionRatio>.55; f.classList.toggle('on',on); if(on){f.load();f.nextElementSibling?.load();f.play()}else f.v?.pause(); dots.children[[...box.children].indexOf(f)].classList.toggle('on',on)}),{root:box,threshold:[0,.56]});
   [...box.children].forEach(f=>eye.observe(f));
+  /* few pictures leave a gap at the side: keep the ✕ off the picture's edge */
+  if(wide){seat?.disconnect(); seat=new ResizeObserver(()=>{const r=box.lastElementChild?.getBoundingClientRect(), g=r&&box.scrollWidth<=box.clientWidth+1?box.getBoundingClientRect().right-r.right:0; $('.x',show).style.right=g>0&&g<78?g+14+'px':''}); seat.observe(box)} else $('.x',show).style.right='';
 }
 const turn=n=>{const b=$('.pics',show); if(!b)return go(n); const f=b.children, end=n>0?b.scrollLeft+b.clientWidth>=b.scrollWidth-4:b.scrollLeft<4; if(end){if(group.length>1)go(n);else b.scrollTo({left:n>0?0:b.scrollWidth});return}
   const at=[...f].findIndex(x=>x.offsetLeft-f[0].offsetLeft>=b.scrollLeft-4); b.scrollTo({left:f[Math.max(0,Math.min(f.length-1,at+n))].offsetLeft-f[0].offsetLeft,behavior:calm.matches?'auto':'smooth'})};
@@ -102,7 +105,7 @@ function fill(){
   const to=$('.goto',show), q=D[d.g]; to.hidden=!q; $('.pv',to).replaceChildren();
   if(q){$('small',to).textContent=q.p?'Play it in':'Find it in'; $('b',to).textContent=q.n; const x=q.v&&!calm.matches&&!navigator.connection?.saveData?film(q):Object.assign(new Image(),{src:q.i,alt:''}); x.removeAttribute('aria-label'); x.setAttribute('aria-hidden','true'); $('.pv',to).dataset.k=d.g; $('.pv',to).append(x)}
   const bk=$('.tostory',show); bk.hidden=!from||!!q; if(from)bk.textContent='Back to '+D[from.g[from.i]].n;
-  show.classList.toggle('gal',!!d.m); media.replaceChildren(); media.className='media '+(d.c||''); if(d.m){if(d.w){p.textContent=d.w;p.hidden=false} how.hidden=true; $$('.step',show).forEach(b=>b.hidden=false); return reel(d)} if(k==='roulette')return wheel(d);
+  show.classList.toggle('gal',!!d.m); if(!d.m){seat?.disconnect();$('.x',show).style.right=''} media.replaceChildren(); media.className='media '+(d.c||''); if(d.m){if(d.w){p.textContent=d.w;p.hidden=false} how.hidden=true; $$('.step',show).forEach(b=>b.hidden=false); return reel(d)} if(k==='roulette')return wheel(d);
   if(d.f){ // Candle has two looks: the flame from the app, and the fireworks
     const two=(x,t)=>{const f=document.createElement('figure'),c=document.createElement('figcaption');c.textContent=t;f.append(x,c);return f}, i=Object.assign(new Image(),{src:d.i,alt:d.a});
     const fl=navigator.connection?.saveData?Object.assign(new Image(),{src:d.f,alt:'A candle flame'}):film({...d,i:d.f,a:'A candle flame, moving'}); media.classList.add('duo'); media.append(two(fl,'Flame'),two(i,'Fireworks')); return}
