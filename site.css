@@ -166,3 +166,9 @@ dialog[open]{animation:rise .35s ease-out}dialog[open]::backdrop{animation:fade 
 .sl.spin{container-type:size;display:grid;justify-items:center;align-content:center;gap:10px}.sl.spin .wheel{width:min(84cqw,calc(100cqh - 190px))!important;margin-top:20px}.sl.spin .got{margin:0}.sl.spin .btn{min-width:170px;justify-content:center;background:#4a3f33;color:var(--ink)}
 .pics{justify-content:safe center}
 @media(max-width:700px){.gal[data-kind^=story] .say{grid-column:1/-1;justify-self:start;margin-top:2px}.gal .who{white-space:nowrap}}
+
+/* cinema posters */
+.card.film{position:relative;aspect-ratio:2/3;background:#05070f;border-radius:14px}.card.film .pic,.g7 .card.film .pic,.wide .card.film .pic{position:absolute;inset:0;height:100%;background:none}.card.film .pic img{object-fit:cover;object-position:50% 50%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card.film figcaption{position:absolute;inset:auto 0 0;padding:90px 14px 20px;text-align:center;background:linear-gradient(#05070f00,#05070fb8 58%,#05070fe6);pointer-events:none}.card.film b{display:block;font:500 19px/1.2 Jost,sans-serif;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase}.card.film small{display:block;margin-top:6px;font-size:15px;line-height:1.3;color:#e9dfcf}
+.wide{grid-template-columns:1fr 1fr}
+@media(hover:hover){.card.film:hover .pic img{transform:scale(1.06)}}@media(max-width:700px){.wide{grid-template-columns:1fr 1fr}.card.film figcaption{padding:60px 8px 14px}.card.film b{font-size:16px;letter-spacing:.14em;text-indent:.14em}.card.film small{font-size:14px;margin-top:4px}}@media(prefers-reduced-motion:reduce){.card.film .pic img{transition:none}}
