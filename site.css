@@ -247,3 +247,7 @@ h1{font-size:84px}.copy p{max-width:none}
 .sc.cast .bg{top:306px}.sc.cast .hd{height:calc(56.25vw + 206px)}
 @media(max-width:1279px){.sc.cast .bg{top:278px}.sc.cast .hd{height:calc(56.25vw + 178px)}}
 @media(max-width:700px){.sc.cast .bg{top:236px;-webkit-mask:linear-gradient(#0000,#000 9%,#000 93%,#0000);mask:linear-gradient(#0000,#000 9%,#000 93%,#0000)}.sc.cast .hd{height:calc(161.3vw + 156px)}}
+.sc.cast .bg{--f:#0000,#0000000a 5%,#00000026 9%,#00000059 15%,#00000099 20%,#000000d9 25%,#000 32%,#000 88%,#0000;-webkit-mask:linear-gradient(var(--f));mask:linear-gradient(var(--f))}
+@media(max-width:1279px){.sc.cast .bg{top:250px}.sc.cast .hd{height:calc(56.25vw + 150px)}}
+@media(min-width:1280px){.sc.cast .bg{top:270px}.sc.cast .hd{height:calc(56.25vw + 170px)}}
+@media(max-width:700px){.sc.cast .bg{top:214px;--f:#0000,#0000000a 4%,#00000026 8%,#00000059 13%,#00000099 18%,#000000d1 23%,#000 30%,#000 90%,#0000}.sc.cast .hd{height:calc(161.3vw + 134px)}}
