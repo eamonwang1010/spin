@@ -18,7 +18,7 @@ gl_FragColor=vec4(k,1.)*m;}`;
 const load=s=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=s});
 const layer=(bg,cls)=>{const c=document.createElement('canvas');c.className=cls;c.setAttribute('aria-hidden','true');bg.append(c);return c};
 async function water(bg,img,o){
-  const m=await load(`img/${o.water}-${t}.webp?v=641a1e75`), c=layer(bg,'fx'), W=Math.min(img.naturalWidth,phone?900:1440); c.width=W; c.height=Math.round(W*img.naturalHeight/img.naturalWidth);
+  const m=await load(`img/${o.water}-${t}.webp?v=e61a614c`), c=layer(bg,'fx'), W=Math.min(img.naturalWidth,phone?900:1440); c.width=W; c.height=Math.round(W*img.naturalHeight/img.naturalWidth);
   const g=c.getContext('webgl',{alpha:true,antialias:false,depth:false,powerPreference:'low-power'}); if(!g){c.remove();return}
   const P=g.createProgram(); for(const [k,s] of [[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,FS]]){const x=g.createShader(k);g.shaderSource(x,s);g.compileShader(x);g.attachShader(P,x)} g.linkProgram(P); if(!g.getProgramParameter(P,g.LINK_STATUS)){c.remove();return} g.useProgram(P);
   g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer()); g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW); const l=g.getAttribLocation(P,'p'); g.enableVertexAttribArray(l); g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
