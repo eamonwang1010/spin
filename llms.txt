@@ -4,7 +4,7 @@
 ## Key facts
 - Platform: iPhone (iOS). Developer: independent. Contact: spiiinapp@gmail.com
 - Lights: Neon, Pixel, Paint, Flower, Glass, Space, Candle
-- Games: Roulette (custom-text wheel), Dice, Hot Glow, Odd Light, Rally, Last One On (Edge Out and Loop Drop), Grove
+- Games: Roulette (custom-text wheel), Dice, Hot Glow, Odd Light, Rally, Edge Out, Grove
 - Looks: Dark and Color. Play earns points that unlock new characters; points cannot be bought
 - Link: up to 8 nearby iPhones in one group, no account
 - Safety: default Gentle mode is designed to keep spinning lights at 3 flashes per second or fewer, but a few patterns can go over; Pro mode shows a warning first
