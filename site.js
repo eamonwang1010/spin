@@ -26,7 +26,7 @@ function draw(){
     const h=s.offsetHeight, k=s.dataset.line, top=s.getBoundingClientRect().top-m0-up, off=up;
     let S;
     if(k==='C'){const b=$('.bg',s), i=$('img',b), W2=b.offsetWidth, H2=b.offsetHeight, a=phone?PHW:DKW, z=Math.max(W2/a[2],H2/a[3]), wx=W2/2+(a[0]-.5)*a[2]*z, wy=b.offsetTop+H2/2+(a[1]-.5)*a[3]*z+off; S=[[x0,0,x0,wy*.72,x0+(wx-x0)*.42,wy,wx,wy]]}
-    else{const x1=k==='L'?m:w-m, end=h, cross=Math.abs(x1-x0)<w*.2?0:phone?190:s.id==='stories'?110:360, b=(phone?5:14)*(x1<w/2?1:-1), mid=(cross+end)/2;
+    else{const x1=k==='L'?m:w-m, end=h, cross=Math.abs(x1-x0)<w*.2?0:phone?190:360, b=(phone?5:14)*(x1<w/2?1:-1), mid=(cross+end)/2;
       S=cross?[[x0,0,x0,cross*.62,x1,cross*.3,x1,cross]]:[]; S.push([x1,cross,x1,cross+(mid-cross)*.6,x1+b,cross+(mid-cross)*.6,x1+b,mid],[x1+b,mid,x1+b,mid+(end-mid)*.4,x1,mid+(end-mid)*.4,x1,end]); if(!cross)S[0][0]=S[0][2]=x0; x0=x1}
     const l0=L.length?L[L.length-1]:0; S.forEach(c=>{const n=Math.max(12,Math.round((Math.abs(c[6]-c[0])+c[7]-c[1])/9));for(let i=X.length?1:0;i<=n;i++){const x=cub(c[0],c[2],c[4],c[6],i/n),y=top+cub(c[1],c[3],c[5],c[7],i/n),j=X.length-1;L.push(j<0?0:L[j]+Math.hypot(x-X[j],y-Y[j]));X.push(x);Y.push(y)}});
     const len=L[L.length-1]-l0, v=el('svg',{class:'ln',width:w,height:h+off,'aria-hidden':'true',style:'top:'+-off+'px'}), p=el('path',{d:'M'+S[0].slice(0,2)+S.map(c=>'C'+c.slice(2)).join(''),pathLength:1000}); v.append(p); s.append(v);
@@ -76,73 +76,33 @@ if(location.hash.length>1&&performance.getEntriesByType('navigation')[0]?.type==
   addEventListener('load',()=>document.fonts.ready.then(()=>{requestAnimationFrame(line);setTimeout(line,350)}));
 }
 
-// Windows: the menu on a phone, and a closer look at each game, light and story.
-const shut=d=>{d.close()}; $$('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-shut]'))shut(d)});d.addEventListener('close',()=>{if($('dialog[open]'))return;root.classList.remove('held');$('.media',d)?.replaceChildren();$('.pv',d)?.replaceChildren()})});
+// Windows: the menu on a phone, and a closer look at each game and light.
+const shut=d=>{d.close()}; $$('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-shut]'))shut(d)});d.addEventListener('close',()=>{if($('dialog[open]'))return;root.classList.remove('held');$('.media',d)?.replaceChildren()})});
 const open=d=>{if(!d.open)d.showModal();root.classList.add('held')};
 // iPhone Safari can drag the page behind an open window. Only a part of the window that really scrolls may take the finger.
-document.addEventListener('touchmove',e=>{if(!root.classList.contains('held')||e.touches.length>1||!e.cancelable)return; const s=e.target.closest?.('.pics,.txt'); if(!s||(s.scrollWidth<=s.clientWidth+1&&s.scrollHeight<=s.clientHeight+1))e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(!root.classList.contains('held')||e.touches.length>1||!e.cancelable)return; const s=e.target.closest?.('.txt'); if(!s||(s.scrollWidth<=s.clientWidth+1&&s.scrollHeight<=s.clientHeight+1))e.preventDefault()},{passive:false});
 // Someone who zooms in on purpose can still move around in every direction.
 window.visualViewport?.addEventListener('resize',()=>root.classList.toggle('zoomed',visualViewport.scale>1.15));
 $('.menu').addEventListener('click',()=>open($('#menu')));
-const D=JSON.parse($('#data').textContent), show=$('#show'), media=$('.media',show); let group=[], idx=0, from=null;
-const film=d=>{const v=document.createElement('video');v.muted=v.defaultMuted=true;Object.assign(v,{loop:true,playsInline:true,controls:calm.matches,autoplay:!calm.matches,preload:'auto'});if(d.i)v.poster=d.i;v.src=d.v;v.setAttribute('aria-label',d.a||d.n);if(!calm.matches)v.play().catch(()=>v.controls=true);return v}; // real play from the app, loaded only when a window opens
-// A window of pictures to swipe through. Each one loads just before it is needed, and only the clip in view plays.
-let eye;
-let seat;
-function reel(d){
-  const box=document.createElement('div'), dots=document.createElement('div'), wide=matchMedia('(min-width:701px)').matches, lite=navigator.connection?.saveData; eye?.disconnect();
-  box.className='pics'; box.tabIndex=0; box.setAttribute('role','group'); box.setAttribute('aria-label',d.n+', '+d.m.length+' pictures'); dots.className='dots'; dots.setAttribute('aria-hidden','true');
-  d.m.forEach((p,n)=>{const f=document.createElement('figure'), i=new Image(); if(p.w){f.className='sl spin'; f.load=f.play=()=>{}; f.setAttribute('aria-label',p.a); wheel({},f); box.append(f); dots.append(document.createElement('i')); return} /* p.w? the wheel you can spin */ f.className='sl '+(p.k||'')+(p.l&&wide?' wide':''); i.alt=p.a; i.decoding='async'; f.append(i); f.load=()=>{if(!i.src)i.src=p.l&&wide?p.l:p.i}; if(n<2)f.load();
-    f.play=()=>{if(p.v&&!lite&&!f.v){f.v=film({...p,n:d.n});f.append(f.v)}else if(!calm.matches)f.v?.play().catch(()=>{})}; box.append(f); dots.append(document.createElement('i'))});
-  media.append(box,dots);
-  eye=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target,on=e.intersectionRatio>.55; f.classList.toggle('on',on); if(on){f.load();f.nextElementSibling?.load();f.play()}else f.v?.pause(); dots.children[[...box.children].indexOf(f)].classList.toggle('on',on)}),{root:box,threshold:[0,.56]});
-  [...box.children].forEach(f=>eye.observe(f));
-  /* few pictures leave a gap at the side: keep the ✕ off the picture's edge */
-  if(wide){seat?.disconnect(); seat=new ResizeObserver(()=>{const r=box.lastElementChild?.getBoundingClientRect(), g=r&&box.scrollWidth<=box.clientWidth+1?box.getBoundingClientRect().right-r.right:0; $('.x',show).style.right=g>0&&g<78?g+14+'px':''}); seat.observe(box)} else $('.x',show).style.right='';
-}
-const turn=n=>{const b=$('.pics',show); if(!b)return go(n); const f=b.children, end=n>0?b.scrollLeft+b.clientWidth>=b.scrollWidth-4:b.scrollLeft<4; if(end){if(group.length>1)go(n);else b.scrollTo({left:n>0?0:b.scrollWidth});return}
-  const at=[...f].findIndex(x=>x.offsetLeft-f[0].offsetLeft>=b.scrollLeft-4); b.scrollTo({left:f[Math.max(0,Math.min(f.length-1,at+n))].offsetLeft-f[0].offsetLeft,behavior:calm.matches?'auto':'smooth'})};
+const D=JSON.parse($('#data').textContent), show=$('#show'), media=$('.media',show), lite=navigator.connection?.saveData; let group=[], idx=0;
+// One short silent clip from the app for each card. It loads only when its window opens. Nothing on this page can be played by hand.
 function fill(){
-  const k=group[idx], d=D[k]; $('h2',show).textContent=d.n; $('.say',show).textContent=d.t; const p=$('.who',show); p.textContent=d.p||''; p.hidden=!d.p; $$('.step',show).forEach(b=>b.hidden=group.length<2); show.dataset.kind=k;
-  const how=$('.how2',show); how.replaceChildren(...(d.s||[]).map(t=>{const l=document.createElement('li');l.textContent=t;return l})); how.hidden=!d.s;
-  // A story shows the light or game it belongs to, and the way back.
-  const to=$('.goto',show), q=D[d.g]; to.hidden=!q; $('.pv',to).replaceChildren();
-  if(q){$('small',to).textContent=q.p?'Play it in':'Find it in'; $('b',to).textContent=q.n; const x=q.v&&!calm.matches&&!navigator.connection?.saveData?film(q):Object.assign(new Image(),{src:q.i,alt:''}); x.removeAttribute('aria-label'); x.setAttribute('aria-hidden','true'); $('.pv',to).dataset.k=d.g; $('.pv',to).append(x)}
-  const bk=$('.tostory',show); bk.hidden=!from||!!q; if(from)bk.textContent='Back to '+D[from.g[from.i]].n;
-  show.classList.toggle('gal',!!d.m); if(!d.m){seat?.disconnect();$('.x',show).style.right=''} media.replaceChildren(); media.className='media '+(d.c||''); if(d.m){if(d.w){p.textContent=d.w;p.hidden=false} how.hidden=true; $$('.step',show).forEach(b=>b.hidden=false); return reel(d)} if(k==='roulette')return wheel(d);
-  if(d.f){ // Candle has two looks: the flame from the app, and the fireworks
-    const two=(x,t)=>{const f=document.createElement('figure'),c=document.createElement('figcaption');c.textContent=t;f.append(x,c);return f}, i=Object.assign(new Image(),{src:d.i,alt:d.a});
-    const fl=navigator.connection?.saveData?Object.assign(new Image(),{src:d.f,alt:'A candle flame'}):film({...d,i:d.f,a:'A candle flame, moving'}); media.classList.add('duo'); media.append(two(fl,'Flame'),two(i,'Fireworks')); return}
-  if(d.v&&!navigator.connection?.saveData)media.append(film(d));
-  else{const i=new Image();i.src=d.i;i.alt=d.a||'';media.append(i)}
+  const k=group[idx], d=D[k], p=$('.who',show); $('h2',show).textContent=d.n; p.textContent=d.p||''; p.hidden=!d.p; show.dataset.kind=k;
+  let x; if(lite)x=Object.assign(new Image(),{src:d.i,alt:d.a});
+  else{x=document.createElement('video'); x.muted=x.defaultMuted=true; Object.assign(x,{loop:true,playsInline:true,controls:calm.matches,autoplay:!calm.matches,preload:'auto',poster:d.i,src:d.v}); x.setAttribute('aria-label',d.a); if(!calm.matches)x.play().catch(()=>x.controls=true)}
+  x.className=d.k; media.replaceChildren(x);
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const s=b.closest('section');group=$$('[data-open]',s).map(x=>x.dataset.open);idx=group.indexOf(b.dataset.open);from=null;fill();open(show)});
-$('.goto',show).onclick=()=>{const g=D[group[idx]].g, b=$$('.card [data-open],.row7 [data-open]').find(x=>x.dataset.open===g); from={g:group,i:idx}; group=b?$$('[data-open]',b.closest('section')).map(x=>x.dataset.open):[g]; idx=group.indexOf(g); fill(); $('.tostory',show).focus({preventScroll:true})};
-$('.tostory',show).onclick=()=>{({g:group,i:idx}=from); from=null; fill(); $('.goto',show).focus({preventScroll:true})};
-const go=n=>{idx=(idx+n+group.length)%group.length;fill()}; $('.prev',show).onclick=()=>turn(-1); $('.nextb',show).onclick=()=>turn(1);
-show.addEventListener('keydown',e=>{if((group.length>1||$('.pics',show))&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();turn(e.key==='ArrowLeft'?-1:1)}});
-// The wheel from the app. It turns at about one turn a second at most and blurs while it is fast, so nothing flickers.
-function wheel(d,host=media){
-  const N=['Quick dance','Funny face','Bunny hop','Sing a song','Strike a pose','High five'], box=document.createElement('div'), out=document.createElement('p'), btn=document.createElement('button'), I=(n,c)=>{const i=new Image();i.src='img/'+n+'.webp?v=abc0e867';i.alt='';i.className=c;i.draggable=false;return i};
-  const w=I('wheel-spin','turn'), b=I('wheel-blur','turn blur'); box.className='wheel'; box.append(w,b,I('wheel-hub','hub'),I('wheel-pin','pin')); out.className='got'; out.setAttribute('role','status'); out.textContent='Silly Moves'; btn.className='btn'; btn.type='button'; btn.textContent='Spin'; host.append(box,out,btn);
-  let a=0, on=false; const turn=()=>{if(on)return; on=true; btn.disabled=true; out.textContent='\u00a0';
-    const k=Math.floor(Math.random()*6), want=(360-k*60+(Math.random()-.5)*40+360)%360, from=a%360, D=((want-from+360)%360)+720, T=calm.matches?0:3*D/390*1000, t0=performance.now(); let pa=from,pt=t0;
-    const f=now=>{if(!box.isConnected)return;const u=T?Math.min(1,(now-t0)/T):1, e=(u<.12?u*u/.24:.06+.88/3*(1-Math.pow((1-u)/.88,3)))/(.06+.88/3); a=from+D*e; const v=Math.abs(a-pa)/Math.max(1,now-pt)*1000/360; pa=a;pt=now; w.style.transform=b.style.transform=`rotate(${a}deg)`; b.style.opacity=u<1?Math.min(1,Math.max(0,(v-.12)/.35)):0;
-      if(u<1)requestAnimationFrame(f);else{on=false;btn.disabled=false;btn.textContent='Spin again';out.textContent=N[k]}}; requestAnimationFrame(f)};
-  btn.onclick=turn; box.onclick=turn;
-  if(d.v){const s=document.createElement('button');s.type='button';s.className='see';s.textContent='See it in the app';s.onclick=()=>{const b=document.createElement('button');b.type='button';b.className='see back';b.textContent='Spin it here';b.onclick=()=>{media.replaceChildren();wheel(d);$('.see',media)?.focus()};media.replaceChildren(film(d),b);b.focus()};media.append(s)}
-}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;group=$$('[data-open]').map(x=>x.dataset.open);idx=group.indexOf(b.dataset.open);fill();open(show)});
+const go=n=>{idx=(idx+n+group.length)%group.length;fill()}; $('.prev',show).onclick=()=>go(-1); $('.nextb',show).onclick=()=>go(1);
+show.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}});
 
 // The film: muted, starts only without Reduce Motion or Data Saver, and can always be paused.
-const src=innerWidth<=700?hero.dataset.filmPhone:hero.dataset.film;
+const src=matchMedia('(max-width:700px),(max-width:1279px) and (orientation:portrait)').matches?hero.dataset.filmPhone:hero.dataset.film;
 if(src){
   const v=document.createElement('video'), b=document.createElement('button'); Object.assign(v,{src,muted:true,loop:true,playsInline:true,preload:'none',className:'film'}); v.setAttribute('aria-hidden','true');
-  const show=()=>b.textContent=v.paused?'Play film':'Pause film'; b.className='playbtn'; b.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause(); v.onplay=v.onpause=show; show(); v.hidden=true; v.onplaying=()=>v.hidden=false;
+  const show=()=>{b.setAttribute('aria-label',v.paused?'Play film':'Pause film');b.classList.toggle('off',v.paused)}; b.className='playbtn'; b.onclick=()=>{b.held=!v.paused;v.paused?v.play().catch(()=>{}):v.pause()}; v.onplay=v.onpause=show; show(); v.hidden=true; v.onplaying=()=>v.hidden=false;
   heroBg.append(v); stage.append(b);
   if(!calm.matches&&!navigator.connection?.saveData)addEventListener('load',()=>v.play().catch(()=>{}));
-  new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.pause()}).observe(stage);
+  new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.pause();else if(!calm.matches&&!lite&&!b.held)v.play().catch(()=>{})}).observe(stage);
 }
-// Reviews: real ones from the App Store only, shown once there are 3 or more. Until then the space invites one.
-fetch('reviews.json?v=cd0d4cc3').then(r=>r.json()).then(L=>{if(L.length<3)return;const s=$('#reviews'),box=$('.rv',s);box.replaceChildren();s.classList.add('full');
-  L.slice(0,3).forEach(r=>{const q=document.createElement('blockquote'),p=document.createElement('p'),c=document.createElement('cite');p.textContent=r.text;c.textContent=`${r.stars} of 5 stars. ${r.name}, ${r.date}`;q.append(p,c);box.append(q)})}).catch(()=>{});
 }
