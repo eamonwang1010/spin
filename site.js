@@ -77,8 +77,12 @@ if(location.hash.length>1&&performance.getEntriesByType('navigation')[0]?.type==
 }
 
 // Windows: the menu on a phone, and a closer look at each game, light and story.
-const shut=d=>{d.close()}; $$('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-shut]'))shut(d)});d.addEventListener('close',()=>{root.classList.remove('held');$('.media',d)?.replaceChildren();$('.pv',d)?.replaceChildren()})});
+const shut=d=>{d.close()}; $$('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-shut]'))shut(d)});d.addEventListener('close',()=>{if($('dialog[open]'))return;root.classList.remove('held');$('.media',d)?.replaceChildren();$('.pv',d)?.replaceChildren()})});
 const open=d=>{if(!d.open)d.showModal();root.classList.add('held')};
+// iPhone Safari can drag the page behind an open window. Only a part of the window that really scrolls may take the finger.
+document.addEventListener('touchmove',e=>{if(!root.classList.contains('held')||e.touches.length>1||!e.cancelable)return; const s=e.target.closest?.('.pics,.txt'); if(!s||(s.scrollWidth<=s.clientWidth+1&&s.scrollHeight<=s.clientHeight+1))e.preventDefault()},{passive:false});
+// Someone who zooms in on purpose can still move around in every direction.
+window.visualViewport?.addEventListener('resize',()=>root.classList.toggle('zoomed',visualViewport.scale>1.15));
 $('.menu').addEventListener('click',()=>open($('#menu')));
 const D=JSON.parse($('#data').textContent), show=$('#show'), media=$('.media',show); let group=[], idx=0, from=null;
 const film=d=>{const v=document.createElement('video');v.muted=v.defaultMuted=true;Object.assign(v,{loop:true,playsInline:true,controls:calm.matches,autoplay:!calm.matches,preload:'auto'});if(d.i)v.poster=d.i;v.src=d.v;v.setAttribute('aria-label',d.a||d.n);if(!calm.matches)v.play().catch(()=>v.controls=true);return v}; // real play from the app, loaded only when a window opens

@@ -176,3 +176,7 @@ dialog[open]{animation:rise .35s ease-out}dialog[open]::backdrop{animation:fade 
 .how .row3{grid-template-columns:repeat(3,1fr);gap:10px}.how .card.film figcaption{padding:50px 2px 11px}.how .card.film figcaption b{font-size:14px;letter-spacing:.06em;text-indent:.06em}.how .tap:after{display:none}}
 @media(max-width:1279px){.lights .row7{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--g));padding:0 var(--g) 40px;margin-bottom:-30px;scroll-padding-left:var(--g);scrollbar-width:none}.lights .row7 .card{flex:0 0 200px;scroll-snap-align:start}.reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--g));padding:0 var(--g) 60px;margin-bottom:-50px;scroll-padding-left:var(--g);scrollbar-width:none}.reel li.card.film{flex:0 0 200px;scroll-snap-align:start}}
 @media(prefers-reduced-motion:reduce){.card.film .pic img{transition:none}}
+/* steady on a phone: the page only moves up and down, a row only moves itself, nothing behind an open window moves */
+html{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}html.zoomed{touch-action:auto}
+@media(max-width:1279px){.reel,.lights .row7{overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom}}
+dialog{touch-action:pinch-zoom;overscroll-behavior:contain}.pics{overflow-y:hidden;touch-action:pan-x pinch-zoom}.txt{touch-action:pan-y pinch-zoom;overscroll-behavior:contain}
