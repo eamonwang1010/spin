@@ -3,7 +3,7 @@
 {
 const calm=matchMedia('(prefers-reduced-motion:reduce)'), phone=innerWidth<=700, t=phone?'p':'l';let slow=phone?2:1, calmed=false;
 const rnd=(n,k=1)=>{const s=Math.sin(n*127.1+k*311.7)*43758.5453;return s-Math.floor(s)}, live=new Set();
-const SET={games:{water:'m03',h:.45,cloud:1,sparks:'255,206,214'},lights:{water:'m06',h:phone?.50:.395,amp:.0055},characters:{water:'mcast',h:.48,amp:.0045},home:{snow:1}};
+const SET={games:{water:'m03',h:.45,cloud:1,sparks:'255,206,214'},lights:{water:'m06',h:phone?.50:.395,amp:.0055},home:{snow:1}};
 const VS='attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x,-p.y)*.5+.5;gl_Position=vec4(p,0,1);}';
 const FS=`precision highp float;varying vec2 u;uniform sampler2D I,M;uniform float t,h,a,r,c;
 float H(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*37.);}

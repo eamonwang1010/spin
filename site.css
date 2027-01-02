@@ -216,3 +216,8 @@ h1{font-size:84px}.copy p{max-width:none}
 /* What the cards are, said right above the cards. Only the poster's own name sits on the picture. */
 .cap{margin:0 auto;width:100%;max-width:1280px;padding:0 0 18px;font-size:24px;line-height:1.3;text-shadow:0 1px 3px #05070f,0 0 14px #05070fe6,0 0 30px #05070fcc}.three-cap{max-width:1080px}
 @media(max-width:700px){.cap{font-size:19px;padding-bottom:12px}}
+/* The night platform is shown whole; its words sit in the dark above it. */
+.sc.cast{--x:50%;--bk:0px;min-height:0;padding-top:110px;padding-bottom:0}.sc.cast:before{display:none}
+.sc.cast .hd{min-height:0;position:relative}.sc.cast .bg{top:170px;height:56.25vw;-webkit-mask:linear-gradient(#0000,#000 16%,#000 93%,#0000);mask:linear-gradient(#0000,#000 16%,#000 93%,#0000)}
+.sc.cast .hd{height:calc(56.25vw + 70px)}
+@media(max-width:700px){.sc.cast{padding-top:84px}.sc.cast .bg{top:200px;height:161.3vw}.sc.cast .hd{height:calc(161.3vw + 120px)}}
