@@ -223,3 +223,10 @@ h1{font-size:84px}.copy p{max-width:none}
 @media(max-width:700px){.sc.cast{padding-top:84px}.sc.cast .bg{top:200px;height:161.3vw}.sc.cast .hd{height:calc(161.3vw + 120px)}}
 /* One navy from the light cards into the platform: no left-over picture colours in between. */
 #characters .br{display:none}#games .br,#lights .br{bottom:0;-webkit-mask:linear-gradient(#000 20%,#0000 78%);mask:linear-gradient(#000 20%,#0000 78%)}
+/* Poster titles: the lettering of each film poster, drawn on the same frame as its picture so type and art line up. */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sc>.tt.tt.tt.tt{position:absolute;z-index:2;left:0;right:0;overflow:hidden;pointer-events:none}.tt svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 10px #05070f66)}.tt .tp{display:none}
+.sc.lights{--bt:34px;--bh:max(1000px,56.25vw)}.sc.lights .bg,.sc.lights>.tt.tt.tt.tt{top:var(--bt);height:var(--bh)}.sc.lights:before{display:none}
+.sc.lights .hd{min-height:max(794px,46vw - 76px)}
+@media(max-width:1279px){.sc.lights{--bt:40px;--bh:max(820px,56.25vw)}.sc.lights .hd{min-height:640px}}
+@media(max-width:700px){.tt .tl{display:none}.tt .tp{display:block}.sc.lights{--bt:-50px;--bh:161.3vw}.sc.lights .hd{min-height:calc(131vw + 4px)}}
