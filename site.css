@@ -206,9 +206,11 @@ h1{font-size:84px}.copy p{max-width:none}
 @media(max-width:700px) and (max-height:700px){h1{font-size:40px}.copy{top:68px}.copy p{font-size:17px;max-width:none;margin-top:6px}.hero .bg{top:84px}}
 @media(max-width:700px) and (min-height:701px){.hero .bg{top:104px}}
 /* The far candle stands clear of the headline. */
-@media(min-width:701px) and (max-width:1365px){.lights .hd h2{max-width:7em}}
-@media(max-width:400px){.lights .hd h2{margin-top:-20px}}
+.sc.lights .lead{max-width:360px}@media(min-width:701px) and (max-width:1279px){.sc.lights .lead{max-width:300px}}
+@media(max-width:700px){.sc.lights .lead{max-width:330px}}@media(max-width:400px){.lights .hd h2{margin-top:-20px}}
 /* Its flame stays below the menu and out of the dark fade when the page lands here. */
 @media(min-width:701px){.sc.lights .bg{top:0;-webkit-mask:linear-gradient(#0000,#000 105px,#000 86%,#0000);mask:linear-gradient(#0000,#000 105px,#000 86%,#0000)}.sc.lights .hd{min-height:640px}}
 @media(min-width:1280px){.sc.lights .bg{top:-10px}.sc.lights .hd{min-height:max(750px,46vw - 120px)}}
 @media(max-width:700px){.sc.lights:before{height:170px;background:linear-gradient(#080c1a00,#080c1a99 30%,#080c1a73 70%,#080c1a00)}}
+/* The first line of text sits above the row of city lights. */
+@media(min-width:701px) and (orientation:landscape){.copy{transform:translateY(calc(-50% - 84px))}.copy p{max-width:400px}}
