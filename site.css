@@ -242,3 +242,8 @@ h1{font-size:84px}.copy p{max-width:none}
 @media(max-width:1279px) and (orientation:portrait){.hero .bg{top:262px}}
 @media(max-width:700px){.sc.cast .bg{top:200px}.sc.cast .hd{height:calc(161.3vw + 120px)}.sc.home{padding-top:76px;min-height:162vw}.sc.home .bg{top:8px}.hero .bg{top:112px}}
 .five .big .pic img{object-position:50% 40%}@media(max-width:700px){.five .big .pic img{object-position:50% 36%}}
+/* Street corner: its towers start at the very top, so the words end above the picture. The last picture fades to navy by itself. */
+#home .br{display:none}
+.sc.cast .bg{top:306px}.sc.cast .hd{height:calc(56.25vw + 206px)}
+@media(max-width:1279px){.sc.cast .bg{top:278px}.sc.cast .hd{height:calc(56.25vw + 178px)}}
+@media(max-width:700px){.sc.cast .bg{top:236px;-webkit-mask:linear-gradient(#0000,#000 9%,#000 93%,#0000);mask:linear-gradient(#0000,#000 9%,#000 93%,#0000)}.sc.cast .hd{height:calc(161.3vw + 156px)}}
