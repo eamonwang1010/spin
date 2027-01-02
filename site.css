@@ -221,4 +221,5 @@ h1{font-size:84px}.copy p{max-width:none}
 .sc.cast .hd{min-height:0;position:relative}.sc.cast .bg{top:170px;height:56.25vw;-webkit-mask:linear-gradient(#0000,#000 16%,#000 93%,#0000);mask:linear-gradient(#0000,#000 16%,#000 93%,#0000)}
 .sc.cast .hd{height:calc(56.25vw + 70px)}
 @media(max-width:700px){.sc.cast{padding-top:84px}.sc.cast .bg{top:200px;height:161.3vw}.sc.cast .hd{height:calc(161.3vw + 120px)}}
-.sc.cast{background:linear-gradient(#0a102000,#0a1020 90px,#0a1020 260px,#0a102000 420px)}
+/* One navy from the light cards into the platform: no left-over picture colours in between. */
+#characters .br{display:none}#games .br,#lights .br{bottom:0;-webkit-mask:linear-gradient(#000 20%,#0000 78%);mask:linear-gradient(#000 20%,#0000 78%)}
